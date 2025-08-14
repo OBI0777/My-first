@@ -1,0 +1,15 @@
+{
+	"name": "quickinvoice-pro",
+	"version": "1.0.0",
+	"private": true,
+	"scripts": {
+		"start": "npx serve . -l 5173",
+		"netlify": "npx netlify dev"
+	},
+	"dependencies": {
+		"stripe": "^14.25.0"
+	},
+	"engines": {
+		"node": ">=18"
+	}
+}

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<title>QuickInvoice Pro</title>
+	<link rel="icon" href="/quickinvoice-pro/assets/logo.svg" />
+	<link rel="stylesheet" href="/quickinvoice-pro/styles.css" />
+	<script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js" defer></script>
+	<script src="https://js.stripe.com/v3"></script>
+	<script src="https://checkout.razorpay.com/v1/checkout.js" defer></script>
+	<script type="module" src="/quickinvoice-pro/app.js" defer></script>
+</head>
+<body>
+	<main class="container">
+		<header class="hero">
+			<h1>Create a Professional Invoice in Seconds</h1>
+			<p class="subtext">No login, no hassle — generate free invoices or upgrade for more.</p>
+		</header>
+
+		<section class="card">
+			<form id="invoice-form" autocomplete="on">
+				<div class="field">
+					<label for="fromName">Your Name / Business Name</label>
+					<input id="fromName" name="fromName" type="text" placeholder="Acme LLC" required />
+				</div>
+
+				<div class="field">
+					<label for="clientName">Client Name</label>
+					<input id="clientName" name="clientName" type="text" placeholder="Jane Doe" required />
+				</div>
+
+				<div class="field">
+					<label for="description">Service / Item Description</label>
+					<textarea id="description" name="description" rows="4" placeholder="Design and development services for marketing site." required></textarea>
+				</div>
+
+				<div class="grid">
+					<div class="field">
+						<label for="amount">Amount (USD)</label>
+						<input id="amount" name="amount" type="number" inputmode="decimal" step="0.01" min="0" placeholder="2000.00" required />
+					</div>
+					<div class="field">
+						<label for="date">Date</label>
+						<input id="date" name="date" type="date" required />
+					</div>
+				</div>
+
+				<div class="field optional">
+					<label for="logoInput">Custom Logo (Pro)</label>
+					<input id="logoInput" name="logo" type="file" accept="image/*" />
+					<small>Optional. Included on Pro invoices after payment.</small>
+				</div>
+
+				<div class="actions">
+					<button id="btn-free" type="button" class="btn">Free Download</button>
+					<button id="btn-pro" type="button" class="btn btn-pro">Pro Download — $2</button>
+				</div>
+			</form>
+		</section>
+
+		<footer class="footer">
+			<p class="muted">Free version adds a small “Made with QuickInvoice” footer. Upgrade to remove branding and add your logo.</p>
+		</footer>
+	</main>
+
+	<!-- Payment Modal -->
+	<div id="payment-modal" class="modal hidden" aria-hidden="true" role="dialog" aria-modal="true">
+		<div class="modal-backdrop" data-close></div>
+		<div class="modal-card">
+			<div class="modal-header">
+				<h3>Choose Payment Method</h3>
+				<button class="icon-button" data-close aria-label="Close">✕</button>
+			</div>
+			<div class="modal-body">
+				<p class="muted">Secure payments via hosted checkout.</p>
+				<div class="pay-grid">
+					<button id="pay-stripe" class="pay-option">
+						<img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/stripe.svg" alt="Stripe" />
+						<span>Pay with Card (Stripe)</span>
+					</button>
+					<button id="pay-razorpay" class="pay-option">
+						<img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/razorpay.svg" alt="Razorpay" />
+						<span>UPI / Cards (India)</span>
+					</button>
+				</div>
+				<p id="pay-error" class="error" hidden></p>
+			</div>
+		</div>
+	</div>
+
+	<!-- Toasts -->
+	<div id="toast" class="toast hidden"></div>
+</body>
+</html>
